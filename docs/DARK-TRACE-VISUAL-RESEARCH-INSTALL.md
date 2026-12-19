@@ -11,13 +11,11 @@
 It does not grant access to paid archives, bypass licenses, or prove automatically that a photograph is legally reusable.
 
 ## Download the ZIP from GitHub
-1. Open https://github.com/Vetal9001/FOX-CLOUD-PRODUCTION
-2. Open the Actions tab.
-3. Open the latest successful run named Package DARK TRACE Visual Research Skill.
-4. Under Artifacts, download DARK_TRACE_Visual_Research_Skill.
-5. The downloaded artifact contains DARK_TRACE_Visual_Research_Skill.zip.
+1. Open the direct ZIP file: https://github.com/Vetal9001/FOX-CLOUD-PRODUCTION/raw/refs/heads/main/dist/DARK_TRACE_Visual_Research_Skill.zip
+2. Download it to the iPhone Files app.
+3. If GitHub opens a preview instead of downloading, open the link in Safari and use the download control.
 
-If there is no successful run yet, open the workflow and choose Run workflow, or wait for the next push to the Skill folder.
+The ZIP is also stored in the repository at `dist/DARK_TRACE_Visual_Research_Skill.zip`. The Actions workflow is retained for future repeatable packaging.
 
 ## Add it to Claude
 1. Ensure Code execution and file creation is enabled in Claude Settings > Capabilities.
