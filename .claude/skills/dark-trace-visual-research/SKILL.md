@@ -1,6 +1,6 @@
 ---
 name: dark-trace-visual-research
-description: Research, select, document and integrate legally reusable documentary photographs, archival images, maps, documents and visual evidence into DARK TRACE scenes; use when preparing storyboards, evidence boards, backgrounds, props or visual assets.
+description: Find rights-cleared documentary photos, archives, maps and documents; verify provenance and reuse terms, then design detailed, readable DARK TRACE investigative scenes.
 ---
 
 # DARK TRACE Visual Research & Set Dressing
