@@ -1,0 +1,58 @@
+name: Package DARK TRACE Visual Research Skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.claude/skills/dark-trace-visual-research/**'
+      - '.github/workflows/package-dark-trace-skill.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate skill structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          SKILL_DIR='.claude/skills/dark-trace-visual-research'
+          test -f "$SKILL_DIR/skill.md"
+          test -f "$SKILL_DIR/references/asset-ledger-template.csv"
+          test -f "$SKILL_DIR/references/scene-detail-checklist.md"
+          test -f "$SKILL_DIR/examples/test-prompts.md"
+          python - <<'PY'
+          from pathlib import Path
+          import re, csv
+          root = Path('.claude/skills/dark-trace-visual-research')
+          text = (root / 'skill.md').read_text(encoding='utf-8')
+          m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
+          assert m, 'YAML frontmatter missing'
+          meta = m.group(1)
+          name = re.search(r'^name:\s*(.+)$', meta, re.M).group(1).strip()
+          desc = re.search(r'^description:\s*(.+)$', meta, re.M).group(1).strip()
+          assert name == root.name, f'Skill name/folder mismatch: {name}'
+          assert len(name) <= 64 and len(desc) <= 1024
+          with (root / 'references/asset-ledger-template.csv').open(newline='', encoding='utf-8') as f:
+              assert len(next(csv.reader(f))) == 20
+          print('Skill structure validation: PASS')
+          PY
+      - name: Build Claude upload ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .claude/skills
+          zip -r "$GITHUB_WORKSPACE/DARK_TRACE_Visual_Research_Skill.zip" dark-trace-visual-research
+          unzip -l "$GITHUB_WORKSPACE/DARK_TRACE_Visual_Research_Skill.zip"
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DARK_TRACE_Visual_Research_Skill
+          path: DARK_TRACE_Visual_Research_Skill.zip
+          if-no-files-found: error
+          retention-days: 30
