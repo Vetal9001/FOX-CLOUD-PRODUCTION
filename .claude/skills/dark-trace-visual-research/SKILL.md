@@ -73,3 +73,6 @@ Separate verified documentary assets from AI-generated illustrative assets. Labe
 
 ## 7. Efficiency and quality
 Batch research by story. Reuse cleared assets only within their recorded license scope. Prefer original diagrams, maps and recreated generic props when documentary photos are unavailable. Never spend money, use paid credits, bypass access controls or trigger subscriptions. If rights cannot be verified, choose another asset instead of guessing.
+
+## 8. Reference files and validation
+For scene reviews, consult `references/scene-detail-checklist.md`. For sourcing work, create or update a copy of `references/asset-ledger-template.csv` for the story. Use `examples/test-prompts.md` to validate rights triage, visual set dressing, factual integrity and NOCT canon after installation. Do not claim a test passed unless its expected behavior was observed in the actual Claude session.
